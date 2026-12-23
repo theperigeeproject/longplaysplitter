@@ -1,0 +1,42 @@
+/* Editor surface — structural only, colours from theme.css (see app.css note). */
+
+.ed-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.ed-canvas-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.ed-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 180px;
+    cursor: crosshair;
+}
+
+.ed-defaults {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 14px;
+}
+
+@media (max-width: 900px) {
+    .ed-defaults { grid-template-columns: 1fr 1fr; }
+}
+
+/* A per-track tag that is a NON-EMPTY override — it replaces the album default.
+ * An empty field inherits and keeps the plain border; its placeholder shows the value
+ * an override would replace. (FR-0010) */
+#tracks input.is-override {
+    border-color: var(--btn-gold);
+    border-style: dashed;
+}

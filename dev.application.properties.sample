@@ -1,0 +1,20 @@
+# Local dev overrides — copy to dev.application.properties (gitignored):
+#
+#     cp dev.application.properties.sample dev.application.properties
+#
+# This file is layered on top of src/main/resources/application.properties by
+# run.sh (via QUARKUS_CONFIG_LOCATIONS) and wins over it.
+#
+# MasterKeyGuard refuses to boot while longplaysplitter.auth.token or
+# longplaysplitter.api-key.pepper is still "change-me", so these two are the minimum
+# needed to get a local run going.
+
+quarkus.http.host=127.0.0.1
+quarkus.http.port=8080
+
+longplaysplitter.auth.token=dev-master-key
+longplaysplitter.api-key.pepper=dev-pepper
+
+# Where the plans live (each plan = its own directory: plan.json, peaks.bin, output/).
+# Relative to the working directory you start the app from.
+longplaysplitter.work.root=./data/longplaysplitter

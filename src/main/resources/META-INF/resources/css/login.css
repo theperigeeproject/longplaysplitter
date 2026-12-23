@@ -1,0 +1,80 @@
+/* Styles for the standalone login / login-failed pages.
+ *
+ * These pages deliberately do not use layout.html (no sidebar, no session yet),
+ * so they need their own shell. Colours come from /css/theme.css.
+ */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 36px;
+    width: 380px;
+    max-width: 90vw;
+}
+.login-box.centered { text-align: center; }
+
+.brand {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, var(--title), var(--title-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.tagline { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+
+.field { margin-bottom: 18px; }
+.field label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 15px;
+}
+.field input:focus { outline: none; border-color: var(--title); }
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--btn-blue);
+    background: var(--btn-blue);
+    color: var(--btn-text);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+.btn:hover { filter: brightness(1.25); }
+
+/* login-failed renders the button as a link */
+.login-box a.btn { display: inline-block; width: auto; padding: 10px 24px; font-size: 14px; font-weight: normal; text-decoration: none; }
+
+.error, .message {
+    background: var(--btn-red);
+    border: 1px solid var(--status-danger);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    color: var(--status-danger);
+    font-size: 13px;
+}
+.message { padding: 14px 18px; font-size: 14px; }

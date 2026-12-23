@@ -1,0 +1,12 @@
+This application was created by an autonomous session
+performed within a context window of 333 kT,
+with 0 subagents invoked (estimated total traffic 45 MT)
+by Deepseek-v4.1-flash-1214 bf16, 
+
+harnessed with:
+Kairos 1.1.86
+Gauge 2.2.1
+LLMToolbox 1.10.0
+Refined Decision Records 0.2.1
+Isomodular Decomposition 0.1.0
+

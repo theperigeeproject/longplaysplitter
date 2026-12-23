@@ -1,0 +1,167 @@
+/* Structural styles for the app shell.
+ *
+ * No colour literals here on purpose — every colour comes from the CSS custom
+ * properties in /css/theme.css, which is generated from longplaysplitter.theme.* in
+ * application.properties (see ThemeConfig). To re-theme, change the config.
+ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a { color: var(--title); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── shell ─────────────────────────────────────────────────────────── */
+.layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.sidebar {
+    background: var(--menu-bg);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    background: linear-gradient(135deg, var(--title), var(--title-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.tagline { color: var(--muted); font-size: 12px; margin-bottom: 20px; }
+.menu { display: flex; flex-direction: column; gap: 4px; }
+.menu a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    transition: background 0.15s;
+}
+.menu a:hover { background: var(--surface-hover); text-decoration: none; }
+.menu a.active {
+    background: var(--surface-hover);
+    border-left: 3px solid var(--title);
+    color: var(--title);
+    font-weight: 600;
+}
+.content { padding: 24px 28px; max-width: 1200px; }
+.page-title { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+.page-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+/* ── cards & layout helpers ────────────────────────────────────────── */
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.card-body { padding: 16px 18px; }
+.card h2, .card h3 { margin-bottom: 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.stat { font-size: 32px; font-weight: 700; margin: 4px 0; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+.empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+.detail-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-value { font-size: 15px; margin-top: 2px; }
+.status-box { min-height: 22px; color: var(--muted); }
+
+/* ── buttons ───────────────────────────────────────────────────────── */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+    font-size: 13px;
+    transition: filter 0.15s, border-color 0.15s;
+}
+.btn:hover { filter: brightness(1.25); text-decoration: none; }
+.btn:disabled, .btn[disabled] {
+    background: var(--btn-bg-disabled);
+    color: var(--muted);
+    cursor: not-allowed;
+    filter: none;
+}
+.btn-primary { background: var(--btn-blue); border-color: var(--btn-blue); }
+.btn-success { background: var(--btn-green); border-color: var(--btn-green); }
+.btn-gold { background: var(--btn-gold); border-color: var(--btn-gold); }
+.btn-danger { background: var(--btn-red); border-color: var(--btn-red); }
+.btn-small { padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+
+/* ── status pills ──────────────────────────────────────────────────── */
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill-admin { background: var(--btn-gold); color: var(--status-warning); border: 1px solid var(--btn-gold); }
+.pill-user { background: var(--surface-hover); color: var(--muted); border: 1px solid var(--border); }
+.pill-done { background: var(--btn-green); color: var(--status-success); border: 1px solid var(--btn-green); }
+.pill-failed { background: var(--btn-red); color: var(--status-danger); border: 1px solid var(--btn-red); }
+
+/* ── forms ─────────────────────────────────────────────────────────── */
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label { font-size: 13px; color: var(--muted); font-weight: 500; }
+input[type=text], input[type=password], input[type=email], input[type=number], select, textarea {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--title); }
+textarea { resize: vertical; min-height: 60px; }
+
+/* ── tables ────────────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; }
+th {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+tr:hover td { background: var(--surface-hover); }
+
+/* ── misc ──────────────────────────────────────────────────────────── */
+.key-reveal {
+    background: var(--input-bg);
+    border: 1px solid var(--title);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 8px;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: 13px;
+    color: var(--title-2);
+}
+
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { border-right: 0; border-bottom: 1px solid var(--border); height: auto; position: static; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(title='Plans', activePath='/', content=~{::#page-content})}">
+<body>
+<div id="page-content">
+    <h1 class="page-title">Plans</h1>
+    <p class="page-subtitle">One long audio file in, one folder of tagged tracks out.</p>
+
+    <div class="grid grid-2" style="margin-bottom:24px;">
+        <div class="card">
+            <div class="card-body">
+                <h2>New plan — local file</h2>
+                <div class="stack" style="gap:10px; margin-top:8px;">
+                    <div class="form-group">
+                        <label for="f-path">Absolute path of the mp3 on this machine</label>
+                        <input type="text" id="f-path" placeholder="/music/tape-side-a.mp3">
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="createFromPath()">Open</button>
+                        <span id="path-status" class="muted small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2>New plan — upload</h2>
+                <div class="stack" style="gap:10px; margin-top:8px;">
+                    <div class="form-group">
+                        <label for="f-file">mp3 from the browser</label>
+                        <input type="file" id="f-file" accept=".mp3,audio/mpeg">
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="upload()">Upload</button>
+                        <span id="upload-status" class="muted small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Your plans</h2>
+    <div id="plans-list" class="card">
+        <div class="card-body"><div class="muted">Loading&hellip;</div></div>
+    </div>
+
+    <script>
+    function esc(s) { return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : ''; }
+
+    function fmtTime(sec) {
+        sec = Math.max(0, Math.round(sec));
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        var mm = h > 0 ? String(m).padStart(2, '0') : String(m);
+        return (h > 0 ? h + ':' : '') + mm + ':' + String(s).padStart(2, '0');
+    }
+
+    async function loadPlans() {
+        var box = document.getElementById('plans-list');
+        try {
+            var res = await fetch('/api/plans');
+            var plans = await res.json();
+            if (!plans || plans.length === 0) {
+                box.innerHTML = '<div class="card-body"><div class="empty-state">No plans yet — open a file above.</div></div>';
+                return;
+            }
+            var html = '<table><thead><tr><th>Album</th><th>Source</th><th>Length</th><th>Tracks</th><th></th></tr></thead><tbody>';
+            plans.forEach(function(p) {
+                var name = p.album || (p.source ? p.source.split('/').pop() : p.id);
+                html += '<tr>'
+                    + '<td>' + esc(name) + ' <span class="muted small">' + esc(p.id.substring(0, 8)) + '</span></td>'
+                    + '<td class="small">' + esc(p.kind) + '</td>'
+                    + '<td class="small">' + fmtTime(p.durationSec || 0) + '</td>'
+                    + '<td class="small">' + (p.tracks || 1) + '</td>'
+                    + '<td style="white-space:nowrap;">'
+                    + '<a class="btn btn-primary btn-small" href="/ui/plan?id=' + encodeURIComponent(p.id) + '">Open</a> '
+                    + '<button class="btn btn-danger btn-small" onclick="deletePlan(\'' + esc(p.id) + '\')">Delete</button>'
+                    + '</td></tr>';
+            });
+            html += '</tbody></table>';
+            box.innerHTML = html;
+        } catch (e) {
+            box.innerHTML = '<div class="card-body"><div class="muted">Error loading plans</div></div>';
+        }
+    }
+
+    async function createFromPath() {
+        var path = document.getElementById('f-path').value.trim();
+        var st = document.getElementById('path-status');
+        if (!path) { st.textContent = 'enter a path'; return; }
+        st.textContent = 'opening…';
+        var res = await fetch('/api/plans', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({path: path})
+        });
+        var data = await res.json();
+        if (res.ok) { window.location = '/ui/plan?id=' + encodeURIComponent(data.id); }
+        else { st.textContent = (data && (data.message || data.error)) || 'failed'; }
+    }
+
+    async function upload() {
+        var input = document.getElementById('f-file');
+        var st = document.getElementById('upload-status');
+        if (!input.files || input.files.length === 0) { st.textContent = 'pick a file'; return; }
+        var f = input.files[0];
+        st.textContent = 'uploading…';
+        var res = await fetch('/api/plans/upload?bytes=' + f.size, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/octet-stream'},
+            body: f
+        });
+        var data = await res.json();
+        if (res.ok) { window.location = '/ui/plan?id=' + encodeURIComponent(data.id); }
+        else { st.textContent = (data && (data.message || data.error)) || 'failed'; }
+    }
+
+    async function deletePlan(id) {
+        if (!confirm('Delete this plan and its output?')) return;
+        await fetch('/api/plans/' + encodeURIComponent(id), { method: 'DELETE' });
+        loadPlans();
+    }
+
+    loadPlans();
+    </script>
+</div>
+</body>
+</html>

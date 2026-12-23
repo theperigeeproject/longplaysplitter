@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html th:fragment="layout(title, activePath, content)"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: ${appName}">Long Play Splitter</title>
+    <!-- theme.css is generated from longplaysplitter.theme.* ; app.css holds the structure -->
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/editor.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand" th:text="${appName}">Long Play Splitter</div>
+            <div class="tagline">one long audio → an album · <span th:text="|v${appVersion}|">v0.1.0</span></div>
+            <nav class="menu">
+                <a href="/" th:classappend="${activePath.equals('/')} ? 'active' : ''">Plans</a>
+                <a href="/ui/account" th:classappend="${activePath.equals('/ui/account')} ? 'active' : ''">Account</a>
+            </nav>
+            <div style="margin-top: 24px;">
+                <form method="post" action="/logout" style="margin:0;">
+                    <button type="submit" class="btn btn-danger" style="width:100%;">Logout</button>
+                </form>
+            </div>
+        </aside>
+        <main class="content">
+            <th:block th:replace="${content}"/>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(title='Plan', activePath='/', content=~{::#page-content})}">
+<body>
+<div id="page-content">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div>
+            <h1 class="page-title" id="plan-title">Plan</h1>
+            <p class="page-subtitle" id="plan-sub">…</p>
+        </div>
+        <a class="btn" href="/">← Plans</a>
+    </div>
+
+    <!-- ── the timeline ─────────────────────────────────────────────── -->
+    <div class="card" style="margin-bottom:16px;">
+        <div class="card-body">
+            <div class="ed-toolbar">
+                <button class="btn btn-primary" id="btn-play">▶ Play</button>
+                <button class="btn" id="btn-prelisten">Pre-listen 5s</button>
+                <input type="range" id="zoom" min="1" max="1000" value="1" step="1" style="width:160px;">
+                <span class="muted small" id="zoom-label">1×</span>
+                <span class="muted small" id="time-readout">0:00</span>
+                <span class="muted small" id="peaks-status"></span>
+                <span style="flex:1;"></span>
+                <span class="muted small" id="sel-readout"></span>
+            </div>
+            <div class="ed-canvas-wrap">
+                <canvas id="wave" width="1200" height="180"></canvas>
+            </div>
+            <div class="muted small" style="margin-top:6px;">
+                <strong>cuts:</strong> click = place boundary · drag marker = move · double-click marker = delete ·
+                arrows = nudge 10 ms (shift = 100 ms) ·
+                <strong>listen:</strong> ctrl+click = move play cursor · space = play/pause ·
+                arrows with no boundary selected = move play cursor 0.5 s (shift = 5 s) · Home/End = file start/end ·
+                <strong>view:</strong> wheel = zoom at mouse · shift+wheel or shift+drag = pan ·
+                ctrl+wheel = move play cursor
+            </div>
+        </div>
+    </div>
+
+    <!-- ── album defaults ───────────────────────────────────────────── -->
+    <div class="card" style="margin-bottom:16px;">
+        <div class="card-body">
+            <h2>Album tags</h2>
+            <div class="ed-defaults" id="defaults">
+                <div class="form-group"><label>Artist</label><input type="text" data-field="artist"></div>
+                <div class="form-group"><label>Album</label><input type="text" data-field="album"></div>
+                <div class="form-group"><label>Album artist</label><input type="text" data-field="albumArtist"></div>
+                <div class="form-group"><label>Year</label><input type="text" data-field="year"></div>
+                <div class="form-group"><label>Genre</label><input type="text" data-field="genre"></div>
+                <div class="form-group"><label>Comment</label><input type="text" data-field="comment"></div>
+            </div>
+            <div style="margin-top:10px;">
+                <button class="btn btn-primary" onclick="saveDefaults()">Save album tags</button>
+                <span id="defaults-status" class="muted small"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── tracks ────────────────────────────────────────────────────── -->
+    <h2 class="section-title">Tracks</h2>
+    <div class="card" style="margin-bottom:16px;">
+        <div id="tracks" class="card-body"><div class="muted">Loading…</div></div>
+    </div>
+
+    <!-- ── render ────────────────────────────────────────────────────── -->
+    <div class="card">
+        <div class="card-body">
+            <h2>Render the album</h2>
+            <div class="actions" style="margin-top:8px;">
+                <button class="btn btn-success" id="btn-render" onclick="render()">Render</button>
+                <a class="btn" id="btn-download" style="display:none;" href="#">Download zip</a>
+                <span id="render-status" class="muted small"></span>
+            </div>
+            <div id="render-results" style="margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <script th:inline="javascript">
+    var PLAN_ID = /*[[${planId}]]*/ '';
+    </script>
+    <script src="/js/editor.js"></script>
+</div>
+</body>
+</html>

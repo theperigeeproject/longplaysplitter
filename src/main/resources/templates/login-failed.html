@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|${appName} — login failed|">Long Play Splitter — login failed</title>
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+    <div class="login-box centered">
+        <div class="brand" th:text="${appName}">Long Play Splitter</div>
+        <div class="tagline">one long audio → an album · <span th:text="|v${appVersion}|">v0.1.0</span></div>
+        <div class="message" th:text="${message}">Your session expired or credentials are invalid.</div>
+        <a href="/login.html" class="btn">Back to login</a>
+    </div>
+</body>
+</html>

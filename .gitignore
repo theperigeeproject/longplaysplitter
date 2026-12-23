@@ -1,0 +1,12 @@
+target/
+data/
+dev.application.properties
+app.properties
+SESSION_HANDOFF.md
+SESSION-HANDOFF.md
+build.log
+test.log
+run.log
+.idea/
+*.iml
+.vscode/

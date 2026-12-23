@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|${appName} — login|">Long Play Splitter — login</title>
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+    <div class="login-box">
+        <div class="brand" th:text="${appName}">Long Play Splitter</div>
+        <div class="tagline">one long audio → an album · <span th:text="|v${appVersion}|">v0.1.0</span></div>
+
+        <div th:if="${error}" class="error" th:text="${error}">Invalid credentials</div>
+
+        <form method="post" action="/j_security_check">
+            <div class="field">
+                <label for="j_username">Username</label>
+                <input type="text" id="j_username" name="j_username" autocomplete="username" autofocus required>
+            </div>
+            <div class="field">
+                <label for="j_password">Password</label>
+                <input type="password" id="j_password" name="j_password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn">Sign in</button>
+        </form>
+    </div>
+
+    <script>
+    // Not a PWA (ADR 13). A service worker would serve stale server-rendered pages and
+    // could swallow the redirect to this login page, so drop any worker registered for
+    // this origin. Inline on purpose: a stale worker cannot serve a stale copy of this.
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (reg) { reg.unregister(); });
+        }).catch(function () {});
+    }
+    if (window.caches) {
+        caches.keys().then(function (keys) {
+            keys.forEach(function (key) { caches.delete(key); });
+        }).catch(function () {});
+    }
+    </script>
+</body>
+</html>
